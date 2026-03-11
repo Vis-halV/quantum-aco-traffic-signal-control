@@ -1,0 +1,14 @@
+<configuration>
+    <!-- Generate the net file first (from traffic-intersection/network):
+         netconvert (node-files nodes.nod.xml) (edge-files edges.edg.xml) (output-file intersection.net.xml)
+    -->
+    <input>
+        <net-file value="../network/intersection.net.xml"/>
+        <route-files value="../routes/routes.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+    </time>
+</configuration>

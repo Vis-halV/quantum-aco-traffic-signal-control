@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-03-11T17:01:30.350796+05:30 by Eclipse SUMO netconvert 1.26.0
+<!-- generated on 2026-03-11T18:11:44.884074+05:30 by Eclipse SUMO netconvert 1.26.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <node-files value="nodes.nod.xml"/>
-        <edge-files value="edges.edg.xml"/>
+        <node-files value="network/nodes.nod.xml"/>
+        <edge-files value="network/edges.edg.xml"/>
     </input>
 
     <output>
-        <output-file value="intersection.net.xml"/>
+        <output-file value="network/intersection.net.xml"/>
     </output>
+
+    <building_defaults>
+        <default.lanenumber value="2"/>
+    </building_defaults>
+
+    <tls_building>
+        <tls.guess value="true"/>
+    </tls_building>
 
 </netconvertConfiguration>
 -->

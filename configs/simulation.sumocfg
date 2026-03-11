@@ -1,5 +1,5 @@
 <configuration>
-    <!-- Generate the net file first (from traffic-intersection/network):
+    <!-- Generate the net file first (from ./network):
          netconvert (node-files nodes.nod.xml) (edge-files edges.edg.xml) (output-file intersection.net.xml)
     -->
     <input>

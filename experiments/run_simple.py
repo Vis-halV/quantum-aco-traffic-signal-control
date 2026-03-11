@@ -1,29 +1,16 @@
 import argparse
-import os
 import sys
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-def _import_traci():
-    try:
-        import traci  # type: ignore
-
-        return traci
-    except ImportError:
-        sumo_home = os.environ.get("SUMO_HOME")
-        if not sumo_home:
-            raise
-        sys.path.append(str(Path(sumo_home) / "tools"))
-        import traci  # type: ignore
-
-        return traci
-
+from src.environment.sumo_utils import resolve_default_config, start_sumo
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run SUMO intersection + sample TraCI reads.")
     parser.add_argument(
         "--config",
-        default=str(Path(__file__).resolve().parent / "config" / "simulation.sumocfg"),
+        default=resolve_default_config(),
         help="Path to .sumocfg",
     )
     parser.add_argument("--steps", type=int, default=1000, help="Number of simulation steps")
@@ -35,12 +22,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    traci = _import_traci()
-
-    sumo_binary = args.binary or os.environ.get("SUMO_BINARY") or ("sumo" if args.nogui else "sumo-gui")
-    sumo_cmd = [sumo_binary, "-c", args.config]
-
-    traci.start(sumo_cmd)
+    traci = start_sumo(config_path=args.config, nogui=args.nogui, binary=args.binary)
     try:
         for _ in range(args.steps):
             traci.simulationStep()
@@ -54,4 +36,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

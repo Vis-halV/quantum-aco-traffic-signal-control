@@ -1,0 +1,44 @@
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" length="5" maxSpeed="13.9"/>
+
+    <!-- NORTH -->
+    <route id="north_straight" edges="north_in south_out"/>
+    <route id="north_left" edges="north_in east_out"/>
+    <route id="north_right" edges="north_in west_out"/>
+
+    <!-- SOUTH -->
+    <route id="south_straight" edges="south_in north_out"/>
+    <route id="south_left" edges="south_in west_out"/>
+    <route id="south_right" edges="south_in east_out"/>
+
+    <!-- EAST -->
+    <route id="east_straight" edges="east_in west_out"/>
+    <route id="east_left" edges="east_in south_out"/>
+    <route id="east_right" edges="east_in north_out"/>
+
+    <!-- WEST -->
+    <route id="west_straight" edges="west_in east_out"/>
+    <route id="west_left" edges="west_in north_out"/>
+    <route id="west_right" edges="west_in south_out"/>
+
+    <!-- Random traffic generation (probability is per second). Per approach total ~0.16 veh/s (~576 veh/h). -->
+    <!-- NORTH traffic -->
+    <flow id="n_straight" type="car" route="north_straight" begin="0" end="3600" probability="0.10" departLane="random"/>
+    <flow id="n_left" type="car" route="north_left" begin="0" end="3600" probability="0.03" departLane="random"/>
+    <flow id="n_right" type="car" route="north_right" begin="0" end="3600" probability="0.03" departLane="random"/>
+
+    <!-- SOUTH traffic -->
+    <flow id="s_straight" type="car" route="south_straight" begin="0" end="3600" probability="0.10" departLane="random"/>
+    <flow id="s_left" type="car" route="south_left" begin="0" end="3600" probability="0.03" departLane="random"/>
+    <flow id="s_right" type="car" route="south_right" begin="0" end="3600" probability="0.03" departLane="random"/>
+
+    <!-- EAST traffic -->
+    <flow id="e_straight" type="car" route="east_straight" begin="0" end="3600" probability="0.10" departLane="random"/>
+    <flow id="e_left" type="car" route="east_left" begin="0" end="3600" probability="0.03" departLane="random"/>
+    <flow id="e_right" type="car" route="east_right" begin="0" end="3600" probability="0.03" departLane="random"/>
+
+    <!-- WEST traffic -->
+    <flow id="w_straight" type="car" route="west_straight" begin="0" end="3600" probability="0.10" departLane="random"/>
+    <flow id="w_left" type="car" route="west_left" begin="0" end="3600" probability="0.03" departLane="random"/>
+    <flow id="w_right" type="car" route="west_right" begin="0" end="3600" probability="0.03" departLane="random"/>
+</routes>

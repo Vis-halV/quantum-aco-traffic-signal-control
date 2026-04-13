@@ -1,0 +1,17 @@
+<edges>
+
+    <!-- horizontal -->
+    <edge id="n00_n10" from="n00" to="n10" numLanes="2" speed="13.9"/>
+    <edge id="n10_n00" from="n10" to="n00" numLanes="2" speed="13.9"/>
+
+    <edge id="n01_n11" from="n01" to="n11" numLanes="2" speed="13.9"/>
+    <edge id="n11_n01" from="n11" to="n01" numLanes="2" speed="13.9"/>
+
+    <!-- vertical -->
+    <edge id="n00_n01" from="n00" to="n01" numLanes="2" speed="13.9"/>
+    <edge id="n01_n00" from="n01" to="n00" numLanes="2" speed="13.9"/>
+
+    <edge id="n10_n11" from="n10" to="n11" numLanes="2" speed="13.9"/>
+    <edge id="n11_n10" from="n11" to="n10" numLanes="2" speed="13.9"/>
+
+</edges>

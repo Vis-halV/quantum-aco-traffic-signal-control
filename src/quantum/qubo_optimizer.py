@@ -47,6 +47,44 @@ def _bruteforce_min_qubo(Q: np.ndarray) -> List[int]:
     return best_x or [0] * n
 
 
+def _greedy_local_min_qubo(Q: np.ndarray, *, restarts: int = 12, seed: int = 0) -> List[int]:
+    Q = np.asarray(Q, dtype=float)
+    if Q.ndim != 2 or Q.shape[0] != Q.shape[1]:
+        raise ValueError("Q must be a square matrix")
+
+    n = int(Q.shape[0])
+    rng = np.random.default_rng(seed if seed else None)
+    best_x: Optional[np.ndarray] = None
+    best_val = float("inf")
+
+    diag = np.diag(Q)
+    for restart in range(max(1, int(restarts))):
+        if restart == 0:
+            x = (diag < 0.0).astype(float)
+        else:
+            x = rng.integers(0, 2, size=n).astype(float)
+
+        improved = True
+        while improved:
+            improved = False
+            current_val = float(x.T @ Q @ x)
+            for idx in rng.permutation(n).tolist():
+                candidate = x.copy()
+                candidate[idx] = 1.0 - candidate[idx]
+                candidate_val = float(candidate.T @ Q @ candidate)
+                if candidate_val + 1e-9 < current_val:
+                    x = candidate
+                    current_val = candidate_val
+                    improved = True
+
+        final_val = float(x.T @ Q @ x)
+        if best_x is None or final_val < best_val:
+            best_x = x.copy()
+            best_val = final_val
+
+    return [int(v) for v in (best_x.tolist() if best_x is not None else [0.0] * n)]
+
+
 def _try_qiskit_solve(
     *,
     horizon: int,
@@ -200,4 +238,7 @@ def solve_qubo_min(Q: np.ndarray, *, prefer_qiskit: bool = True) -> List[int]:
         result = _try_qiskit_solve_qubo_min(Q)
         if result is not None:
             return result
-    return _bruteforce_min_qubo(Q)
+    n = int(np.asarray(Q).shape[0])
+    if n <= 24:
+        return _bruteforce_min_qubo(Q)
+    return _greedy_local_min_qubo(Q)

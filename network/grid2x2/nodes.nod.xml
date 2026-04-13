@@ -1,0 +1,6 @@
+<nodes>
+    <node id="n00" x="0" y="0" type="traffic_light"/>
+    <node id="n10" x="200" y="0" type="traffic_light"/>
+    <node id="n01" x="0" y="200" type="traffic_light"/>
+    <node id="n11" x="200" y="200" type="traffic_light"/>
+</nodes>

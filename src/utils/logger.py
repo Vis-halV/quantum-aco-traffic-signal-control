@@ -24,7 +24,11 @@ class ExperimentLogger:
 
         # Always expose aggregate approach queues as north/south/east/west for
         # easy comparisons, regardless of state representation.
-        if len(state) >= 8:
+        if len(state) >= 12:
+            # Phase 5 state:
+            #   [Nq,Sq,Eq,Wq, Nw,Sw,Ew,Ww, Nd,Sd,Ed,Wd]
+            north, south, east, west = float(state[0]), float(state[1]), float(state[2]), float(state[3])
+        elif len(state) >= 8:
             # Lane-level: [north0,north1,south0,south1,east0,east1,west0,west1]
             north = float(state[0]) + float(state[1])
             south = float(state[2]) + float(state[3])
@@ -42,7 +46,16 @@ class ExperimentLogger:
             "reward": float(reward),
         }
 
-        if len(state) >= 8:
+        if len(state) >= 12:
+            payload["north_wait"] = float(state[4])
+            payload["south_wait"] = float(state[5])
+            payload["east_wait"] = float(state[6])
+            payload["west_wait"] = float(state[7])
+            payload["downstream_north"] = float(state[8])
+            payload["downstream_south"] = float(state[9])
+            payload["downstream_east"] = float(state[10])
+            payload["downstream_west"] = float(state[11])
+        elif len(state) >= 8:
             payload["north0"] = float(state[0])
             payload["north1"] = float(state[1])
             payload["south0"] = float(state[2])
@@ -56,8 +69,12 @@ class ExperimentLogger:
             payload["time_s"] = info.get("time_s")
             payload["phase"] = info.get("phase")
             payload["total_queue"] = info.get("total_queue")
+            payload["total_waiting_time"] = info.get("total_waiting_time")
+            payload["downstream_blocking"] = info.get("downstream_blocking")
+            payload["throughput"] = info.get("throughput")
             payload["departed"] = info.get("departed")
             payload["arrived"] = info.get("arrived")
+            payload["cumulative_arrived"] = info.get("cumulative_arrived")
             payload["min_expected"] = info.get("min_expected")
 
         self.rows.append(payload)

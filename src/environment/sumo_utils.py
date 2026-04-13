@@ -24,10 +24,13 @@ def import_traci():
 
 def resolve_default_config() -> str:
     root = Path(__file__).resolve().parents[2]
-    candidate = root / "configs" / "simulation.sumocfg"
-    if candidate.exists():
-        return str(candidate)
-    return str(candidate)
+    base = root / "configs" / "simulation_base.sumocfg"
+    if base.exists():
+        return str(base)
+    legacy = root / "configs" / "simulation.sumocfg"
+    if legacy.exists():
+        return str(legacy)
+    raise FileNotFoundError("No default SUMO config found (expected configs/simulation_base.sumocfg or configs/simulation.sumocfg).")
 
 
 def start_sumo(

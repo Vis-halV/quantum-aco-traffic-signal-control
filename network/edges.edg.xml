@@ -1,14 +1,28 @@
 <edges>
-    <edge id="north_in" from="north" to="center" numLanes="2" speed="13.9"/>
-    <edge id="north_out" from="center" to="north" numLanes="2" speed="13.9"/>
+    <edge id="N1_I1" from="N1" to="I1" numLanes="2" speed="13.9"/>
+    <edge id="I1_N1" from="I1" to="N1" numLanes="2" speed="13.9"/>
+    <edge id="N2_I2" from="N2" to="I2" numLanes="2" speed="13.9"/>
+    <edge id="I2_N2" from="I2" to="N2" numLanes="2" speed="13.9"/>
+    <edge id="S1_I3" from="S1" to="I3" numLanes="2" speed="13.9"/>
+    <edge id="I3_S1" from="I3" to="S1" numLanes="2" speed="13.9"/>
+    <edge id="S2_I4" from="S2" to="I4" numLanes="2" speed="13.9"/>
+    <edge id="I4_S2" from="I4" to="S2" numLanes="2" speed="13.9"/>
 
-    <edge id="south_in" from="south" to="center" numLanes="2" speed="13.9"/>
-    <edge id="south_out" from="center" to="south" numLanes="2" speed="13.9"/>
+    <edge id="W1_I1" from="W1" to="I1" numLanes="2" speed="13.9"/>
+    <edge id="I1_W1" from="I1" to="W1" numLanes="2" speed="13.9"/>
+    <edge id="W2_I3" from="W2" to="I3" numLanes="2" speed="13.9"/>
+    <edge id="I3_W2" from="I3" to="W2" numLanes="2" speed="13.9"/>
+    <edge id="E1_I2" from="E1" to="I2" numLanes="2" speed="13.9"/>
+    <edge id="I2_E1" from="I2" to="E1" numLanes="2" speed="13.9"/>
+    <edge id="E2_I4" from="E2" to="I4" numLanes="2" speed="13.9"/>
+    <edge id="I4_E2" from="I4" to="E2" numLanes="2" speed="13.9"/>
 
-    <edge id="east_in" from="east" to="center" numLanes="2" speed="13.9"/>
-    <edge id="east_out" from="center" to="east" numLanes="2" speed="13.9"/>
-
-    <edge id="west_in" from="west" to="center" numLanes="2" speed="13.9"/>
-    <edge id="west_out" from="center" to="west" numLanes="2" speed="13.9"/>
+    <edge id="I1_I2" from="I1" to="I2" numLanes="2" speed="13.9"/>
+    <edge id="I2_I1" from="I2" to="I1" numLanes="2" speed="13.9"/>
+    <edge id="I3_I4" from="I3" to="I4" numLanes="2" speed="13.9"/>
+    <edge id="I4_I3" from="I4" to="I3" numLanes="2" speed="13.9"/>
+    <edge id="I1_I3" from="I1" to="I3" numLanes="2" speed="13.9"/>
+    <edge id="I3_I1" from="I3" to="I1" numLanes="2" speed="13.9"/>
+    <edge id="I2_I4" from="I2" to="I4" numLanes="2" speed="13.9"/>
+    <edge id="I4_I2" from="I4" to="I2" numLanes="2" speed="13.9"/>
 </edges>
-

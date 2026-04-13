@@ -1,54 +1,112 @@
-import argparse
-import csv
+import pandas as pd
+import matplotlib.pyplot as plt
 from pathlib import Path
 
+plt.style.use("ggplot")
 
-def _read_with_pandas(path: Path):
-    import pandas as pd  # type: ignore
+RESULTS_DIR = Path("results")
+PLOT_DIR = RESULTS_DIR / "plots"
 
-    return pd.read_csv(path)
+PLOT_DIR.mkdir(exist_ok=True)
 
-
-def _read_with_csv(path: Path):
-    with open(path, "r", newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        rows = list(reader)
-    if not rows:
-        raise RuntimeError(f"No rows found in {path}")
-    return rows
+FILES = {
+    "Fixed": RESULTS_DIR / "fixed_phase5.csv",
+    "Adaptive": RESULTS_DIR / "adaptive_phase5.csv",
+    "ACO": RESULTS_DIR / "aco_phase5.csv",
+    "Quantum ACO": RESULTS_DIR / "quantum_aco_phase5.csv",
+}
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Plot reward over steps from a results CSV.")
-    parser.add_argument("--csv", default="results/experiment_results.csv", help="Path to results CSV")
-    parser.add_argument("--x", default="step", help="X column name")
-    parser.add_argument("--y", default="reward", help="Y column name")
-    args = parser.parse_args()
+def load_data():
+    data = {}
 
-    csv_path = Path(args.csv)
-    if not csv_path.exists():
-        raise SystemExit(f"CSV not found: {csv_path}")
+    for name, path in FILES.items():
 
-    try:
-        df = _read_with_pandas(csv_path)
-        x = df[args.x]
-        y = df[args.y]
-    except Exception:
-        rows = _read_with_csv(csv_path)
-        x = [float(r[args.x]) for r in rows]
-        y = [float(r[args.y]) for r in rows]
+        if not path.exists():
+            print("Missing:", path)
+            continue
 
-    import matplotlib.pyplot as plt  # type: ignore
+        df = pd.read_csv(path)
 
-    plt.plot(x, y)
-    plt.xlabel(args.x)
-    plt.ylabel(args.y)
-    plt.title(f"{args.y} vs {args.x}")
+        print(name, "columns:", df.columns.tolist())
+
+        data[name] = df
+
+    return data
+
+
+def compute_metrics(data):
+
+    metrics = {
+        "queue": {},
+        "waiting": {},
+        "throughput": {},
+    }
+
+    for name, df in data.items():
+
+        if "total_queue" in df.columns:
+            metrics["queue"][name] = df["total_queue"].mean()
+
+        if "total_waiting_time" in df.columns:
+            metrics["waiting"][name] = df["total_waiting_time"].mean()
+
+        if "throughput" in df.columns:
+            metrics["throughput"][name] = df["throughput"].mean()
+
+    return metrics
+
+
+def plot_bar(values, title, ylabel, filename):
+
+    names = list(values.keys())
+    scores = list(values.values())
+
+    plt.figure(figsize=(8,5))
+
+    plt.bar(names, scores)
+
+    plt.title(title)
+    plt.ylabel(ylabel)
+    plt.xlabel("Controller")
+
     plt.tight_layout()
+
+    save_path = PLOT_DIR / filename
+    plt.savefig(save_path)
+
+    print("Saved:", save_path)
+
     plt.show()
-    return 0
+
+
+def main():
+
+    data = load_data()
+
+    metrics = compute_metrics(data)
+
+    plot_bar(
+        metrics["queue"],
+        "Average Queue Length",
+        "Queue Length",
+        "queue_comparison.png",
+    )
+
+    plot_bar(
+        metrics["waiting"],
+        "Average Waiting Time",
+        "Waiting Time",
+        "waiting_comparison.png",
+    )
+
+    plot_bar(
+        metrics["throughput"],
+        "Throughput Comparison",
+        "Vehicles Passed",
+        "throughput_comparison.png",
+    )
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
-
+    main()

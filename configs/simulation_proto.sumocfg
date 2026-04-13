@@ -1,0 +1,11 @@
+<configuration>
+    <input>
+        <net-file value="../network/grid2x2/grid.net.xml"/>
+        <route-files value="../routes/grid2x2_routes.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="2000"/>
+    </time>
+</configuration>
